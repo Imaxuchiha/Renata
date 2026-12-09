@@ -64,9 +64,19 @@ document.querySelectorAll("[data-track-form]").forEach((form) => {
   });
 });
 
+// WhatsApp-klikken: dit is de ENIGE contact_whatsapp-listener (niet dubbel tellen).
+// page_path en site_section laten zien welke pagina en welke doelgroep (lessen of China) de klik oplevert.
 document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
   link.addEventListener("click", () => {
-    window.gtag?.("event", "contact_whatsapp", { link_url: link.getAttribute("href") || "" });
+    const p = location.pathname;
+    const section = (p.startsWith("/sourcing/") || p.startsWith("/china/") || p.startsWith("/interpreting") ||
+                     p.startsWith("/zh") || p.startsWith("/traducao-chines"))
+      ? "china" : "lessons";
+    window.gtag?.("event", "contact_whatsapp", {
+      link_url: link.getAttribute("href") || "",
+      page_path: p,
+      site_section: section
+    });
   });
 });
 
