@@ -348,6 +348,36 @@ def jaccard(a, b):
     return len(a & b) / len(a | b)
 
 
+# ---------------------------------------------------------------- blocklist
+# Onderwerpen die in december 2026 met 301-redirects zijn SAMENGEVOEGD (zie _redirects). De motor haalt
+# anders via GSC-queries of de seed-lijst steeds opnieuw bijna-duplicaten naar boven (oi-varianten,
+# dagen van de week, hard/easy, groeten, AliExpress/Alibaba). Patronen worden op de genormaliseerde
+# query (en slug) gematcht. Bewust uitzetten voor een handmatig onderwerp: env LP_ALLOW_BLOCKED=1.
+BLOCKED_TOPICS = {
+    "learn": [
+        r"\b(oi+|oie|oy)\b",                                   # oi / oii / oiii / oie / oy
+        r"\bdays? of (the )?weeks?\b|\bweekdays?\b|\bdays? in (brazilian )?portuguese\b|\bsegunda feira\b|\bdias da semana\b",
+        r"\bhow (hard|difficult|easy)\b",                       # hard/easy to learn
+        r"\b(hard|easy|difficult|difficulty)\b.{0,40}\b(learn|portuguese|language)\b",
+        r"\b(learn|portuguese)\b.{0,40}\b(hard|easy|difficult)\b",
+        r"\b(goodbyes?|bye|farewell|tchau)\b",                  # afscheid = 1 pagina (greetings-and-goodbyes)
+    ],
+    "sourcing": [
+        r"alibaba.*aliexpress|aliexpress.*alibaba",
+        r"aliexpress.*\b(own|owned|owner|same|related)\b|alibaba.*\b(owns|owned|same company)\b",
+    ],
+    "china": [
+        r"alibaba.*aliexpress|aliexpress.*alibaba",
+        r"aliexpress.*\b(own|owned|owner|same|related|dono|dona|mesma|mesmo|relacionad\w*)\b",
+    ],
+}
+
+
+def is_blocked(text, silo):
+    low = " ".join(_norm(text).split())
+    return any(re.search(p, low) for p in BLOCKED_TOPICS.get(silo, []))
+
+
 # ---------------------------------------------------------------- topic-keuze
 # Portugese vraagvormen en woorden die een query in de pt-BR-silo thuisbrengen.
 PT_MARKERS = ("como ", "qual ", "quanto ", "fornecedor", "chines", "importar", "importacao",
@@ -407,10 +437,14 @@ def build_queue(token, site, silo, manifest):
         for g in gsc:
             if _norm(g["q"]) in done_q or slugify(g["q"]) in done_slug:
                 continue
+            if is_blocked(g["q"], silo):
+                continue
             queue.append({"q": g["q"], "angle": "", "source": "gsc", "silo": silo,
                           "impressions": g["impressions"], "position": g["position"]})
     for s in SILOS[silo]["seeds"]:
         if _norm(s["q"]) in done_q or slugify(s["q"]) in done_slug:
+            continue
+        if is_blocked(s["q"], silo):
             continue
         queue.append({"q": s["q"], "angle": s["angle"], "source": "seed", "silo": silo,
                       "impressions": 0, "position": 0})
@@ -588,6 +622,9 @@ def gate(art, manifest):
     desc = (art.get("meta_description") or "").strip()
     slug = slugify(art.get("slug") or art.get("target_query", ""))
     art["slug"] = slug
+    if is_blocked(str(art.get("target_query", "")) + " " + slug.replace("-", " "), art.get("silo", "")) \
+            and os.environ.get("LP_ALLOW_BLOCKED") != "1":
+        reasons.append("onderwerp staat op de blocklist (samengevoegd met een bestaande pagina)")
     h1 = (art.get("h1") or "").strip()
     lead = (art.get("lead") or "").strip()
     secs = art.get("sections") or []
@@ -1183,6 +1220,9 @@ def _next_silo():
 
 def publish_one(silo, token, site, dry_run=False, forced=None):
     manifest = load_manifest(silo)
+    if forced and is_blocked(forced, silo) and os.environ.get("LP_ALLOW_BLOCKED") != "1":
+        print("[" + silo + "] onderwerp staat op de blocklist: " + forced + " (LP_ALLOW_BLOCKED=1 om te forceren)")
+        return None
     if forced:
         queue = [{"q": forced, "angle": "", "source": "manual", "silo": silo,
                   "impressions": 0, "position": 0}]
