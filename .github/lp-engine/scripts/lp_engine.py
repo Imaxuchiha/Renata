@@ -49,6 +49,12 @@ BASE_URL = "https://" + DOMAIN
 SITE_DIR = Path(os.environ.get("RENATA_DIR", SCRIPTS_DIR.parents[2]))
 GA4 = "G-74WWL8S9DB"
 WA = "351935328206"
+# og:image van elke gegenereerde pagina, en daarmee ook het Article.image in het schema.
+OG_IMAGE = BASE_URL + "/images/renata-headshot.webp"
+# Auteur/uitgever INLINE met naam en url: Google volgt een kale @id-verwijzing naar about.html
+# niet, en dan heeft de auteur voor Google geen naam. Naam zoals op about.html.
+RENATA_PERSON = {"@type": "Person", "@id": BASE_URL + "/about.html#renata",
+                 "name": "Renata", "url": BASE_URL + "/about.html"}
 
 # Feiten die overal deterministisch vaststaan. Het model mag hier NIETS aan toevoegen.
 RENATA_FACTS = """RENATA FACTS (use ONLY these for any price, claim, credential or contact):
@@ -818,11 +824,12 @@ def _graph_json(art, canonical, pubdate, silo):
          "@id": canonical + "#article",
          "headline": art["h1"][:110],
          "description": art["meta_description"],
+         "image": OG_IMAGE,
          "inLanguage": cfg["lang"],
          "datePublished": pubdate,
          "dateModified": pubdate,
-         "author": {"@id": BASE_URL + "/about.html#renata"},
-         "publisher": {"@id": BASE_URL + "/about.html#renata"},
+         "author": dict(RENATA_PERSON),
+         "publisher": dict(RENATA_PERSON),
          "isPartOf": {"@id": BASE_URL + "/" + cfg["dir"] + "/#hub"},
          "mainEntityOfPage": canonical},
         {"@type": "FAQPage",
@@ -852,6 +859,7 @@ HEAD_TMPL = """<!doctype html>
     <meta name="description" content="@@DESC@@">
     <link rel="canonical" href="@@CANONICAL@@">
     <link rel="alternate" hreflang="@@LANG@@" href="@@CANONICAL@@">
+    <link rel="alternate" hreflang="x-default" href="@@CANONICAL@@">
     <link rel="icon" href="/favicon.ico" sizes="48x48 96x96">
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="icon" href="/images/logo-mark.svg" type="image/svg+xml">
@@ -862,7 +870,7 @@ HEAD_TMPL = """<!doctype html>
     <meta property="og:type" content="article">
     <meta property="og:locale" content="@@OGLOCALE@@">
     <meta property="og:url" content="@@CANONICAL@@">
-    <meta property="og:image" content="https://portuguesewithrenata.com/images/renata-headshot.webp">
+    <meta property="og:image" content="@@OGIMAGE@@">
     <meta name="twitter:card" content="summary_large_image">
     <script async src="https://www.googletagmanager.com/gtag/js?id=@@GA4@@"></script>
     <script>
@@ -1023,7 +1031,8 @@ def render_post(art, pubdate, manifest):
     c = COPY[silo]
     html = HEAD_TMPL + POST_BODY + FOOT_TMPL
     repl = {
-        "@@LANG@@": cfg["lang"], "@@OGLOCALE@@": cfg["og_locale"], "@@GA4@@": GA4, "@@WA@@": WA,
+        "@@LANG@@": cfg["lang"], "@@OGLOCALE@@": cfg["og_locale"], "@@OGIMAGE@@": OG_IMAGE,
+        "@@GA4@@": GA4, "@@WA@@": WA,
         "@@WATEXT@@": cfg["wa_text"], "@@DIR@@": cfg["dir"], "@@HUBH1@@": esc(cfg["hub_h1"]),
         "@@TITLE@@": esc(art["title"]), "@@DESC@@": esc(art["meta_description"]),
         "@@OGTITLE@@": esc(art["h1"]), "@@CANONICAL@@": canonical,
@@ -1104,7 +1113,8 @@ def render_hub(silo, manifest):
     }
     html = HEAD_TMPL + HUB_BODY + FOOT_TMPL
     repl = {
-        "@@LANG@@": cfg["lang"], "@@OGLOCALE@@": cfg["og_locale"], "@@GA4@@": GA4, "@@WA@@": WA,
+        "@@LANG@@": cfg["lang"], "@@OGLOCALE@@": cfg["og_locale"], "@@OGIMAGE@@": OG_IMAGE,
+        "@@GA4@@": GA4, "@@WA@@": WA,
         "@@WATEXT@@": cfg["wa_text"], "@@TITLE@@": esc(cfg["hub_title"]),
         "@@DESC@@": esc(cfg["hub_desc"]), "@@OGTITLE@@": esc(cfg["hub_h1"]),
         "@@CANONICAL@@": canonical, "@@JSONLD@@": json.dumps(itemlist, ensure_ascii=False, indent=2),
