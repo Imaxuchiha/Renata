@@ -141,8 +141,9 @@ SILOS = {
         "wa_text": "Hi%20Renata%2C%20I%27d%20like%20to%20learn%20Brazilian%20Portuguese.",
         "cta_title": "Learning this with someone is faster",
         "cta_body": "Renata teaches Brazilian Portuguese one to one, in the evening, in small numbers. A paid diagnostic lesson is 45 EUR and it is credited against a later package.",
-        "links": [("/free.html", "Brazilian vs European Portuguese"),
+        "links": [("/learn/portuguese-vs-brazilian/", "Portuguese vs Brazilian Portuguese"),
                   ("/pricing.html", "Lessons and prices"),
+                  ("/free.html", "Brazilian vs European Portuguese"),
                   ("/about.html", "About Renata")],
         "seeds": [
             {"q": "how to say hello in brazilian portuguese", "angle": "oi vs ola vs e ai: what a Brazilian actually says, by time of day and by how formal the situation is"},
@@ -277,7 +278,6 @@ SILOS = {
             {"q": "how to read a chinese product listing", "angle": "the characters that always appear and what each one means for your order"},
             {"q": "what to do when a china order arrives wrong", "angle": "wrong product, late, short quantity: how to write the complaint so it actually gets resolved"},
             {"q": "incoterms explained for small importers", "angle": "EXW, FOB and CIF in plain English and what each means in the conversation with the supplier"},
-            {"q": "do i need a sourcing agent to buy from china", "angle": "an honest breakdown of what an agent solves, what it does not, and when talking directly works better"},
         ],
     },
 }
@@ -381,7 +381,8 @@ def is_blocked(text, silo):
 # ---------------------------------------------------------------- topic-keuze
 # Portugese vraagvormen en woorden die een query in de pt-BR-silo thuisbrengen.
 PT_MARKERS = ("como ", "qual ", "quanto ", "fornecedor", "chines", "importar", "importacao",
-              "comprar", "preco", "onde ", " que ", "para o brasil")
+              "comprar", "preco", "onde ", " que ", "para o brasil",
+              "traducao", "portugues", "em portugues")
 # Engelse onderwerpen die over inkoop uit China gaan horen in /sourcing/, niet in /learn/.
 SOURCING_MARKERS = ("supplier", "china", "chinese", "alibaba", "1688", "aliexpress", "moq",
                     "sourcing", "import", "shipping", "factory", "wechat", "dropship")

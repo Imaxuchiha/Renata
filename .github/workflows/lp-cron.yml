@@ -108,5 +108,19 @@ jobs:
           GADS_CLIENT_SECRET: ${{ secrets.GADS_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN_WRITE: ${{ secrets.GSC_REFRESH_TOKEN_WRITE }}
         run: |
+          # Wacht tot Netlify de nieuwe deploy live heeft gezet (meestal 5-15 sec, max 60 sec)
+          # zodat Search Console niet de vorige versie van sitemap.xml ophaalt.
+          NEW_URL=$(git diff HEAD~1 HEAD -- sitemap.xml | grep -oE 'https://portuguesewithrenata\.com/[^<]+' | tail -1 || true)
+          if [ -n "$NEW_URL" ]; then
+            for i in $(seq 1 12); do
+              if curl -fsS "https://portuguesewithrenata.com/sitemap.xml" | grep -qF "$NEW_URL"; then
+                echo "Live sitemap bevat $NEW_URL (na $(( (i - 1) * 5 ))s)."
+                break
+              fi
+              sleep 5
+            done
+          else
+            sleep 30
+          fi
           python .github/lp-engine/scripts/gsc_sitemap.py portuguesewithrenata.com --submit || \
             echo "Sitemap-ping mislukt; Netlify serveert de sitemap toch, Google haalt hem later op."
