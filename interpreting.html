@@ -44,25 +44,48 @@
             "@id": "https://portuguesewithrenata.com/interpreting.html#webpage",
             "url": "https://portuguesewithrenata.com/interpreting.html",
             "name": "Chinese interpreting in Lisbon",
-            "isPartOf": { "@id": "https://portuguesewithrenata.com/#website" },
-            "about": { "@id": "https://portuguesewithrenata.com/about.html#renata" },
-            "inLanguage": "en"
+            "isPartOf": {
+              "@id": "https://portuguesewithrenata.com/#website"
+            },
+            "about": {
+              "@id": "https://portuguesewithrenata.com/about.html#renata"
+            },
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://portuguesewithrenata.com/#organization"
+            }
           },
           {
             "@type": "Service",
             "@id": "https://portuguesewithrenata.com/interpreting.html#service",
             "name": "Chinese accompaniment interpreting in the Lisbon area",
             "serviceType": "Accompaniment interpreting and everyday language support",
-            "provider": { "@id": "https://portuguesewithrenata.com/about.html#renata" },
+            "provider": {
+              "@id": "https://portuguesewithrenata.com/#organization"
+            },
             "areaServed": [
-              { "@type": "City", "name": "Lisbon" },
-              { "@type": "City", "name": "Oeiras" },
-              { "@type": "City", "name": "Cascais" }
+              {
+                "@type": "City",
+                "name": "Lisbon"
+              },
+              {
+                "@type": "City",
+                "name": "Oeiras"
+              },
+              {
+                "@type": "City",
+                "name": "Cascais"
+              }
             ],
             "availableChannel": {
               "@type": "ServiceChannel",
               "serviceUrl": "https://portuguesewithrenata.com/interpreting.html",
-              "availableLanguage": ["zh-Hans", "en", "pt-PT", "pt-BR"]
+              "availableLanguage": [
+                "zh-Hans",
+                "en",
+                "pt-PT",
+                "pt-BR"
+              ]
             },
             "offers": {
               "@type": "Offer",
@@ -107,6 +130,24 @@
                   "@type": "Answer",
                   "text": "Portuguese is the native language, English is fluent, Chinese is the bridge. In practice that means Portuguese to Chinese, Portuguese to English, and English to Chinese, whichever combination gets you through the appointment."
                 }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://portuguesewithrenata.com/interpreting.html#crumbs",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://portuguesewithrenata.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Chinese interpreting in Lisbon",
+                "item": "https://portuguesewithrenata.com/interpreting.html"
               }
             ]
           }

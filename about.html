@@ -42,7 +42,12 @@
             "url": "https://portuguesewithrenata.com/about.html",
             "name": "About Renata",
             "inLanguage": "en",
-            "mainEntity": { "@id": "https://portuguesewithrenata.com/about.html#renata" }
+            "mainEntity": {
+              "@id": "https://portuguesewithrenata.com/about.html#renata"
+            },
+            "publisher": {
+              "@id": "https://portuguesewithrenata.com/#organization"
+            }
           },
           {
             "@type": "Person",
@@ -54,9 +59,21 @@
             "image": "https://portuguesewithrenata.com/images/renata-headshot.webp",
             "nationality": "BR",
             "knowsLanguage": [
-              { "@type": "Language", "name": "Brazilian Portuguese", "alternateName": "pt-BR" },
-              { "@type": "Language", "name": "English", "alternateName": "en" },
-              { "@type": "Language", "name": "Mandarin Chinese", "alternateName": "zh" }
+              {
+                "@type": "Language",
+                "name": "Brazilian Portuguese",
+                "alternateName": "pt-BR"
+              },
+              {
+                "@type": "Language",
+                "name": "English",
+                "alternateName": "en"
+              },
+              {
+                "@type": "Language",
+                "name": "Mandarin Chinese",
+                "alternateName": "zh"
+              }
             ],
             "knowsAbout": [
               "Brazilian Portuguese",
@@ -82,7 +99,31 @@
                 "addressCountry": "PT"
               }
             },
-            "workLocation": { "@type": "Place", "name": "Online, worldwide" }
+            "workLocation": {
+              "@type": "Place",
+              "name": "Online, worldwide"
+            },
+            "worksFor": {
+              "@id": "https://portuguesewithrenata.com/#organization"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://portuguesewithrenata.com/about.html#crumbs",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://portuguesewithrenata.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About Renata",
+                "item": "https://portuguesewithrenata.com/about.html"
+              }
+            ]
           }
         ]
       }
