@@ -98,14 +98,23 @@
 
 # Batch 2 (december 2026): extensieloze root-URL's naar canonieke .html (301!)
 /about  /about.html  301!
+/about/  /about.html  301!
 /free  /free.html  301!
+/free/  /free.html  301!
 /interpreting  /interpreting.html  301!
+/interpreting/  /interpreting.html  301!
 /pricing  /pricing.html  301!
+/pricing/  /pricing.html  301!
 /traducao-chines-portugues  /traducao-chines-portugues.html  301!
+/traducao-chines-portugues/  /traducao-chines-portugues.html  301!
 /zh-cascais  /zh-cascais.html  301!
+/zh-cascais/  /zh-cascais.html  301!
 /zh-lisboa  /zh-lisboa.html  301!
+/zh-lisboa/  /zh-lisboa.html  301!
 /zh-oeiras  /zh-oeiras.html  301!
+/zh-oeiras/  /zh-oeiras.html  301!
 /zh  /zh.html  301!
+/zh/  /zh.html  301!
 
 # Batch 2 (december 2026): silo-opschoning (2 dubbele/verkeerd geplaatste pagina's)
 /china/oi-em-portugues-que-significa/  /learn/oi-in-portuguese/  301!

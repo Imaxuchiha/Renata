@@ -369,6 +369,8 @@ BLOCKED_TOPICS = {
     "china": [
         r"alibaba.*aliexpress|aliexpress.*alibaba",
         r"aliexpress.*\b(own|owned|owner|same|related|dono|dona|mesma|mesmo|relacionad\w*)\b",
+        r"\b(oi+|oie|oy)\b",
+        r"\bque significa\b|\bo que significa\b",
     ],
 }
 
@@ -379,23 +381,42 @@ def is_blocked(text, silo):
 
 
 # ---------------------------------------------------------------- topic-keuze
-# Portugese vraagvormen en woorden die een query in de pt-BR-silo thuisbrengen.
-PT_MARKERS = ("como ", "qual ", "quanto ", "fornecedor", "chines", "importar", "importacao",
-              "comprar", "preco", "onde ", " que ", "para o brasil",
-              "traducao", "portugues", "em portugues")
+# pt-BR-silo = importeren uit China. Alleen inhoudelijke Portugese termen.
+# Losse vraagwoorden en "portugues" stuurden groet-queries naar /china/.
+PT_MARKERS = (
+    "fornecedor", "chines", "importar", "importacao", "para o brasil",
+    "da china", "na china", "com a china", "pedido da china",
+    "amostra", "dropshipping da china", "traducao chines",
+)
+# Portugese vraagvormen: alleen samen met een China/inkoop-signaal naar /china/.
+PT_QUESTION = ("como ", "qual ", "quanto ", "onde ", "o que ", "porque ", "por que ")
 # Engelse onderwerpen die over inkoop uit China gaan horen in /sourcing/, niet in /learn/.
 SOURCING_MARKERS = ("supplier", "china", "chinese", "alibaba", "1688", "aliexpress", "moq",
                     "sourcing", "import", "shipping", "factory", "wechat", "dropship")
+LEARN_MARKERS = ("portuguese", "portugues", "brazilian", "brazil")
+
+
+def _marker_hit(low, marker):
+    """Woordgrens, zodat 'chines' niet in het Engelse 'chinese' valt."""
+    needle = marker.strip()
+    if not needle:
+        return False
+    if " " in needle:
+        return needle in low
+    return re.search(r"\b" + re.escape(needle) + r"\b", low) is not None
 
 
 def route_silo(query_text):
     """Bij welke silo hoort deze GSC-query? None = bij geen enkele, dus overslaan."""
-    low = _norm(query_text)
-    if any(m in low for m in PT_MARKERS):
+    low = " " + _norm(query_text) + " "
+    pt_topic = any(_marker_hit(low, m) for m in PT_MARKERS)
+    pt_question = any(_marker_hit(low, m) for m in PT_QUESTION)
+    sourcing_topic = any(_marker_hit(low, m) for m in SOURCING_MARKERS)
+    if pt_topic or (pt_question and sourcing_topic):
         return "china"
-    if any(m in low for m in SOURCING_MARKERS):
+    if sourcing_topic:
         return "sourcing"
-    if "portuguese" in low or "brazil" in low:
+    if any(_marker_hit(low, m) for m in LEARN_MARKERS):
         return "learn"
     return None
 
