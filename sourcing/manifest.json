@@ -3489,6 +3489,163 @@
         "source": "gsc",
         "silo": "sourcing"
       }
+    },
+    {
+      "slug": "aliexpress-chinese-name",
+      "title": "AliExpress Chinese Name: What It Means and How to Read It",
+      "desc": "AliExpress Chinese name explained: what the characters mean, how to read supplier names, and how to check a store before you buy. Clear, practical guide",
+      "eyebrow": "Supplier names explained",
+      "target_query": "aliexpress chinese name",
+      "date": "2026-12-23",
+      "source": "gsc",
+      "text": "The Chinese name on AliExpress is usually the supplier's registered company name in Chinese characters, not a brand you can look up in English. It tells you who you are really buying from. Below I explain what the characters mean, how to read a store name, and how to check a supplier before you pay. AliExpress is owned by Alibaba, and most sellers are Chinese companies registered with Chinese authorities. Their legal name is in Chinese characters, so that is what appears on the store page, the invoice and the business licence. The English store name is often a trading name chosen for foreign buyers, and it may have no connection to the registered company. This matters when something goes wrong. If you need to escalate a dispute, check who you are dealing with, or ask your bank to look into a payment, the Chinese name is the identifier that actually exists in official records. The English name alone often leads nowhere. Chinese company names follow a pattern. They usually start with a place name, then a trade name, then the type of business, and end with the legal form. Once you know the pattern, you can pick out the useful parts even if you do not read Chinese. The legal form at the end tells you what kind of entity you are dealing with. A 有限公司 (yǒuxiàn gōngsī) is a limited company. A 贸易 (màoyì) in the middle means trading, which is common for sellers who do not make the goods themselves. A 工厂 (gōngchǎng) means factory, though the name alone does not prove it. A Chinese name is not a quality mark, a guarantee or a verification. It tells you who the seller claims to be. It does not tell you whether the goods are good, whether the seller ships on time, or whether the company is still active. Be careful with names that look impressive. Words like 国际 (guójì, international) or 集团 (jítuán, group) appear in many small companies. They are part of the registered name and do not mean the business is large. The same goes for 官方 (guānfāng, official), which is often just a word in the name. Start with the Chinese name on the store page and search it exactly as written. You are looking for the company on Chinese business directories or on its own website. If the name returns nothing at all, treat that as a warning sign, not proof of fraud. Then ask the seller for the full registered name and the business licence number. A real company can provide this. If the answer is vague, or the name they give does not match the store page, slow down. This is also where a live call helps: you can ask the question directly and hear how they answer. Machine translation handles store names badly. It often turns a company name into nonsense, or translates the trade name and leaves the legal form out. That is how buyers end up thinking they are dealing with a factory when the name says 贸易 (màoyì, trading). I studied at Hubei University and hold HSK 4, which is solid everyday and operational business Chinese. It is not legal, technical or sworn-translation level, and I say that plainly. I can read a supplier name, explain what the parts mean and ask the right question on a call. I do not do factory inspection, customs clearance or sworn translation, and I am not a sourcing agent. If you are buying small quantities for testing, reading the name yourself is usually enough. If you are placing a larger order, paying a deposit, or the seller's answers do not add up, a short call can save you money. I sit in on live calls with Chinese suppliers and explain what an answer really means. Remote support is 25 EUR per half hour by video or WeChat call, including reading and writing supplier messages. On location in the Lisbon area it is 45 EUR per hour, minimum two hours. The only contact channel is WhatsApp +351 935 328 206. I do not guarantee any supplier and I do not inspect factories. The Chinese name is the registered company name, not a translation of the English store name. The English store name is a trading name and can change. Keep a screenshot of the Chinese name on the store page before you order. 国际 (guójì) means international, not necessarily a big company. 集团 (jítuán) means group, but many small firms use it in their name. 官方 (guānfāng) means official, but it is not a certification. Search the Chinese name exactly as written, including the city prefix. Ask for the full registered name and business licence number. Compare the answer with the name on the store page. Keep the chat record and the store page screenshot. 有限公司 yǒuxiàn gōngsī Limited company, the most common legal form 贸易 màoyì Trading company, usually not the manufacturer 工厂 gōngchǎng Factory, but the name alone does not prove it 科技 kējì Technology, often used for electronics sellers 电子商务 diànzǐ shāngwù E-commerce, a common online seller type 深圳市 Shēnzhèn shì Shenzhen city, a common place prefix 义乌市 Yìwū shì Yiwu city, common for small goods and accessories 商贸 shāngmào Trade and commerce, another trading label Usually yes. Most sellers are Chinese companies and the Chinese characters are their registered name. The English store name is often a trading name. Keep a screenshot of the Chinese name before you order, because it is the identifier that appears in official records. You can, but do not rely on it. Machine translation often mangles company names, drops the legal form and turns a trading company into a factory. Use it as a rough guide only, and check the key words yourself. 有限公司 (yǒuxiàn gōngsī) means limited company. It is the most common legal form for Chinese sellers. It tells you the entity type, not the size of the business or the quality of the goods. Not necessarily. 工厂 (gōngchǎng) means factory, but it is part of the registered name and does not prove the seller manufactures anything. Many trading companies use factory words in their name. Ask for the business licence and compare it with the store page. Treat it as a warning sign, not proof of fraud. Small companies can be hard to find online. Ask the seller for the full registered name and business licence number, and compare the answer with the store page. If the answers do not match, slow down. I can read the name, explain what the parts mean and ask the supplier questions on a live call. I am not a sourcing agent, I do not inspect factories or guarantee a supplier, and I do not do sworn translation. My Chinese is HSK 4, solid for everyday business, not legal or technical level.",
+      "article": {
+        "title": "AliExpress Chinese Name: What It Means and How to Read It",
+        "meta_description": "AliExpress Chinese name explained: what the characters mean, how to read supplier names, and how to check a store before you buy. Clear, practical guide",
+        "slug": "aliexpress-chinese-name",
+        "eyebrow": "Supplier names explained",
+        "h1": "What does the Chinese name on AliExpress actually mean?",
+        "h1_highlight": "Chinese name on AliExpress",
+        "lead": "The Chinese name on AliExpress is usually the supplier's registered company name in Chinese characters, not a brand you can look up in English. It tells you who you are really buying from. Below I explain what the characters mean, how to read a store name, and how to check a supplier before you pay.",
+        "sections": [
+          {
+            "h2": "Why the Chinese name is there at all",
+            "body": [
+              "AliExpress is owned by Alibaba, and most sellers are Chinese companies registered with Chinese authorities. Their legal name is in Chinese characters, so that is what appears on the store page, the invoice and the business licence. The English store name is often a trading name chosen for foreign buyers, and it may have no connection to the registered company.",
+              "This matters when something goes wrong. If you need to escalate a dispute, check who you are dealing with, or ask your bank to look into a payment, the Chinese name is the identifier that actually exists in official records. The English name alone often leads nowhere."
+            ],
+            "bullets": [
+              "The Chinese name is the registered company name, not a translation of the English store name.",
+              "The English store name is a trading name and can change.",
+              "Keep a screenshot of the Chinese name on the store page before you order."
+            ]
+          },
+          {
+            "h2": "How to read a Chinese company name",
+            "body": [
+              "Chinese company names follow a pattern. They usually start with a place name, then a trade name, then the type of business, and end with the legal form. Once you know the pattern, you can pick out the useful parts even if you do not read Chinese.",
+              "The legal form at the end tells you what kind of entity you are dealing with. A 有限公司 (yǒuxiàn gōngsī) is a limited company. A 贸易 (màoyì) in the middle means trading, which is common for sellers who do not make the goods themselves. A 工厂 (gōngchǎng) means factory, though the name alone does not prove it."
+            ],
+            "table": {
+              "head": [
+                "Chinese",
+                "Pinyin",
+                "What it tells you"
+              ],
+              "rows": [
+                [
+                  "有限公司",
+                  "yǒuxiàn gōngsī",
+                  "Limited company, the most common legal form"
+                ],
+                [
+                  "贸易",
+                  "màoyì",
+                  "Trading company, usually not the manufacturer"
+                ],
+                [
+                  "工厂",
+                  "gōngchǎng",
+                  "Factory, but the name alone does not prove it"
+                ],
+                [
+                  "科技",
+                  "kējì",
+                  "Technology, often used for electronics sellers"
+                ],
+                [
+                  "电子商务",
+                  "diànzǐ shāngwù",
+                  "E-commerce, a common online seller type"
+                ],
+                [
+                  "深圳市",
+                  "Shēnzhèn shì",
+                  "Shenzhen city, a common place prefix"
+                ],
+                [
+                  "义乌市",
+                  "Yìwū shì",
+                  "Yiwu city, common for small goods and accessories"
+                ],
+                [
+                  "商贸",
+                  "shāngmào",
+                  "Trade and commerce, another trading label"
+                ]
+              ]
+            }
+          },
+          {
+            "h2": "What the store name does not tell you",
+            "body": [
+              "A Chinese name is not a quality mark, a guarantee or a verification. It tells you who the seller claims to be. It does not tell you whether the goods are good, whether the seller ships on time, or whether the company is still active.",
+              "Be careful with names that look impressive. Words like 国际 (guójì, international) or 集团 (jítuán, group) appear in many small companies. They are part of the registered name and do not mean the business is large. The same goes for 官方 (guānfāng, official), which is often just a word in the name."
+            ],
+            "bullets": [
+              "国际 (guójì) means international, not necessarily a big company.",
+              "集团 (jítuán) means group, but many small firms use it in their name.",
+              "官方 (guānfāng) means official, but it is not a certification."
+            ]
+          },
+          {
+            "h2": "How to check a supplier before you pay",
+            "body": [
+              "Start with the Chinese name on the store page and search it exactly as written. You are looking for the company on Chinese business directories or on its own website. If the name returns nothing at all, treat that as a warning sign, not proof of fraud.",
+              "Then ask the seller for the full registered name and the business licence number. A real company can provide this. If the answer is vague, or the name they give does not match the store page, slow down. This is also where a live call helps: you can ask the question directly and hear how they answer."
+            ],
+            "bullets": [
+              "Search the Chinese name exactly as written, including the city prefix.",
+              "Ask for the full registered name and business licence number.",
+              "Compare the answer with the name on the store page.",
+              "Keep the chat record and the store page screenshot."
+            ]
+          },
+          {
+            "h2": "Where the language gets in the way",
+            "body": [
+              "Machine translation handles store names badly. It often turns a company name into nonsense, or translates the trade name and leaves the legal form out. That is how buyers end up thinking they are dealing with a factory when the name says 贸易 (màoyì, trading).",
+              "I studied at Hubei University and hold HSK 4, which is solid everyday and operational business Chinese. It is not legal, technical or sworn-translation level, and I say that plainly. I can read a supplier name, explain what the parts mean and ask the right question on a call. I do not do factory inspection, customs clearance or sworn translation, and I am not a sourcing agent."
+            ]
+          },
+          {
+            "h2": "When it is worth getting help",
+            "body": [
+              "If you are buying small quantities for testing, reading the name yourself is usually enough. If you are placing a larger order, paying a deposit, or the seller's answers do not add up, a short call can save you money. I sit in on live calls with Chinese suppliers and explain what an answer really means.",
+              "Remote support is 25 EUR per half hour by video or WeChat call, including reading and writing supplier messages. On location in the Lisbon area it is 45 EUR per hour, minimum two hours. The only contact channel is WhatsApp +351 935 328 206. I do not guarantee any supplier and I do not inspect factories."
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is the Chinese name on AliExpress the real company name?",
+            "a": "Usually yes. Most sellers are Chinese companies and the Chinese characters are their registered name. The English store name is often a trading name. Keep a screenshot of the Chinese name before you order, because it is the identifier that appears in official records."
+          },
+          {
+            "q": "Can I translate the Chinese store name with Google Translate?",
+            "a": "You can, but do not rely on it. Machine translation often mangles company names, drops the legal form and turns a trading company into a factory. Use it as a rough guide only, and check the key words yourself."
+          },
+          {
+            "q": "What does 有限公司 mean at the end of a Chinese name?",
+            "a": "有限公司 (yǒuxiàn gōngsī) means limited company. It is the most common legal form for Chinese sellers. It tells you the entity type, not the size of the business or the quality of the goods."
+          },
+          {
+            "q": "Does a name with 工厂 mean the seller is a factory?",
+            "a": "Not necessarily. 工厂 (gōngchǎng) means factory, but it is part of the registered name and does not prove the seller manufactures anything. Many trading companies use factory words in their name. Ask for the business licence and compare it with the store page."
+          },
+          {
+            "q": "What should I do if I cannot find the Chinese name anywhere?",
+            "a": "Treat it as a warning sign, not proof of fraud. Small companies can be hard to find online. Ask the seller for the full registered name and business licence number, and compare the answer with the store page. If the answers do not match, slow down."
+          },
+          {
+            "q": "Can you check a supplier's Chinese name for me?",
+            "a": "I can read the name, explain what the parts mean and ask the supplier questions on a live call. I am not a sourcing agent, I do not inspect factories or guarantee a supplier, and I do not do sworn translation. My Chinese is HSK 4, solid for everyday business, not legal or technical level."
+          }
+        ],
+        "target_query": "aliexpress chinese name",
+        "source": "gsc",
+        "silo": "sourcing"
+      }
     }
   ]
 }
