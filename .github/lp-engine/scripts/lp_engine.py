@@ -940,6 +940,7 @@ FOOT_TMPL = """
           <a href="/about.html">About Renata</a>
           <a href="/interpreting.html">Chinese interpreting</a>
           <a class="font-zh" href="/zh.html">中文</a>
+          <a href="/privacy/">Privacy</a>
         </nav>
       </div>
     </footer>
